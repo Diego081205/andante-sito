@@ -4,7 +4,7 @@
   "gruppo": "piu-giorni",
   "visibile": true,
   "presto": true,
-  "prezzo": "€2.700",
+  "prezzo": "€2.900",
   "luoghi": [
     "es"
   ],
@@ -53,7 +53,7 @@
       },
       {
         "voce": "Prezzo da",
-        "valore": "€2.700 a persona"
+        "valore": "€2.900 a persona"
       }
     ],
     "punti": [
@@ -89,7 +89,7 @@
       },
       {
         "voce": "Price from",
-        "valore": "€2,700 per person"
+        "valore": "€2.900 per person"
       }
     ],
     "punti": [
