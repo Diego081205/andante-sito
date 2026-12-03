@@ -1034,7 +1034,7 @@ if(d.fr){c.font='italic '+25*u+'px '+ser;c.globalAlpha=.95;c.fillText('— '+s.d
 c.shadowBlur=8*u;var vd=gcVd(d,l);c.globalAlpha=.85;c.font=13.5*u+'px '+san;
 if(fd)gcSp(c,((l==='en'?'Date':'Data')+'  '+fd).toUpperCase(),X,(HU-62)*u,3.4*u);else if(vd)gcSp(c,(s.val+' '+vd).toUpperCase(),X,(HU-62)*u,3.4*u);gcSp(c,s.tag.toUpperCase(),R,(HU-62)*u,3.4*u,'r');c.globalAlpha=1;
 c.restore();return cv})}
-function gcDraw2(cv,d){var l=d.l==='en'?'en':'it';if(!d.e||!EXP[d.e])return Promise.resolve(null);var x=EXP[d.e][l]||EXP[d.e].it,gs=(x.g||[]).filter(function(y){return y&&typeof y==='object'}),ps=(gs[1]||gs[0]||{}).src||x.hp||'',lg=document.querySelector('.glogo');
+function gcDraw2(cv,d){var l=d.l==='en'?'en':'it';if(!d.e||!EXP[d.e])return gcAny(cv,d,2);var x=EXP[d.e][l]||EXP[d.e].it,gs=(x.g||[]).filter(function(y){return y&&typeof y==='object'}),ps=(gs[1]||gs[0]||{}).src||x.hp||'',lg=document.querySelector('.glogo');
 return Promise.all([gcImg(ps),gcImg(lg&&lg.src)]).then(function(im){var p=im[0],W=cv.width,H=cv.height,u=W/1000,HU=H/u,c=cv.getContext('2d'),ser='Georgia,"Times New Roman",serif',san='"Helvetica Neue",Arial,sans-serif',ink='#2a211b',rust='#a8532e',mut='#6b5a4d',it=l==='it',s=GCS[l];
 var PX=p?360:0,X=PX+50,R=1000-58,CW=R-X,Y0=64,BH=74,YM=HU-78-BH-14;
 var paras=(x.x||[]).filter(function(t){return t&&!isPH(t)&&!/^\s*(Prenotazione|Booking|Prezzo|Price)\b/i.test(t)}).map(function(t){var m=String(t).match(/^([^:]{2,30}):\s*([\s\S]+)$/);return m?{h:m[1],b:m[2].charAt(0).toUpperCase()+m[2].slice(1)}:{h:'',b:t}});
@@ -1065,6 +1065,42 @@ var vd=gcVd(d,l),hw=fd?(it?'La vostra esperienza è fissata per il '+fd+'. Andan
 c.font=12.2*u+'px '+san;c.fillStyle=ink;var hl=wrap(hw,(CW-40)*u);hl.slice(0,2).forEach(function(t,i){c.fillText(t,(X+20)*u,(by2+46+i*17)*u)});
 c.font=9.5*u+'px '+san;c.fillStyle=mut;sp(('Andante  ·  '+(CFG&&CFG.mail?CFG.mail:'andante.horseriding@gmail.com')+'  ·  andantehorseriding.com').toUpperCase(),X*u,(HU-46)*u,2.2*u);
 c.restore();return cv})}
+var GCANY={it:{kick:'Andante · Gift card',lead:'Questa Gift Card dà diritto a un’esperienza giornaliera di trekking a cavallo, comprensiva di pranzo o cena, permettendo a chi la riceve di scegliere la destinazione e la data che preferisce, tra quelle disponibili nel nostro calendario.',
+h1:'Le nostre esperienze giornaliere',items:[{w:'Da ottobre ad aprile',t:'Ansedonia e Capalbio',b:'Cavalcate lungo la splendida costa maremmana, tra pinete e spiagge incontaminate, con pranzo in riva al mare e possibilità di fare il bagno con i cavalli, condizioni permettendo.'},{w:'Da maggio a ottobre',t:'Entroterra toscano',b:'Giornate alla scoperta dei paesaggi più autentici della Toscana, tra dolci colline, boschi e sentieri panoramici, accompagnate da un pranzo immersi nella natura.'},{w:'Luglio, agosto e settembre',t:'Sotto le stelle',b:'Speciali esperienze pomeridiane per godere delle ore più fresche della giornata, ammirare il tramonto a cavallo, cenare immersi nella natura e rientrare in notturna sotto un cielo stellato.'}],hrs:'Circa 4 ore in sella',
+h2:'Modalità di acquisto e utilizzo',bul:['Acconto al momento dell’acquisto della Gift Card.','Saldo il giorno dell’esperienza.','Validità di 12 mesi dalla data di acquisto, entro i quali sarà possibile prenotare il trekking.','La data dovrà essere confermata con almeno due settimane di anticipo, compatibilmente con le disponibilità.','Organizziamo generalmente due weekend di trekking al mese.','Una volta confermata la data, sarà possibile modificarla con un supplemento di €50.'],
+q:'Non solo un regalo, ma un’esperienza da vivere, un’occasione per riconnettersi con la natura e scoprire nuovi paesaggi attraverso le orecchie di un cavallo.',val:'Valida fino al'},
+en:{kick:'Andante · Gift card',lead:'This Gift Card entitles the holder to a one-day horseback trekking experience, including lunch or dinner, and lets the recipient choose their preferred destination and date from those available in our calendar.',
+h1:'Our day experiences',items:[{w:'October to April',t:'Ansedonia and Capalbio',b:'Rides along the beautiful Maremma coast, through pine woods and unspoilt beaches, with lunch by the sea and the chance to swim with the horses, conditions permitting.'},{w:'May to October',t:'Tuscan countryside',b:'Days discovering Tuscany’s most authentic landscapes, among rolling hills, woods and panoramic trails, with lunch out in nature.'},{w:'July, August and September',t:'Under the stars',b:'Special afternoon rides to enjoy the coolest hours of the day, watch the sunset on horseback, have dinner out in nature and ride back at night under a starry sky.'}],hrs:'About 4 hours in the saddle',
+h2:'Purchase and use',bul:['Deposit when purchasing the Gift Card.','Balance on the day of the experience.','Valid for 12 months from the date of purchase, during which the trek can be booked.','The date must be confirmed at least two weeks in advance, subject to availability.','We usually organise two trekking weekends a month.','Once confirmed, the date can be changed for a €50 supplement.'],
+q:'Not just a gift, but an experience to live: a chance to reconnect with nature and discover new landscapes from between a horse’s ears.',val:'Valid until'}};
+function gcAnyPh(ks){for(var i=0;i<ks.length;i++){var k=ks[i][0];if(!EXP[k])continue;var x=EXP[k].it,gs=(x.g||[]).filter(function(y){return y&&typeof y==='object'}),g=gs[ks[i][1]]||gs[0];if(g&&g.src)return g.src;if(x.hp)return x.hp}return ''}
+function gcAny(cv,d,pg){var l=d.l==='en'?'en':'it',T=GCANY[l],lg=document.querySelector('.glogo'),ps=pg===2?gcAnyPh([['mare',1],['scan',0],['land',0]]):gcAnyPh([['land',0],['scan',1],['mare',2]]);
+return Promise.all([gcImg(ps),gcImg(lg&&lg.src)]).then(function(im){var p=im[0],W=cv.width,H=cv.height,u=W/1000,HU=H/u,c=cv.getContext('2d'),ser='Georgia,"Times New Roman",serif',san='"Helvetica Neue",Arial,sans-serif',ink='#2a211b',rust='#a8532e',mut='#6b5a4d';
+var PX=p?330:0,X=PX+50,R=1000-58,CW=R-X,Y0=62,YM=HU-70;
+function wrap(t,maxW){var out=[],ws=String(t).split(/\s+/),ln='';ws.forEach(function(w){var q=ln?ln+' '+w:w;if(c.measureText(q).width>maxW&&ln){out.push(ln);ln=w}else ln=q});out.push(ln);return out}
+function sp(t,xx,y,ls){gcSp(c,t,xx,y,ls)}
+function run(f,dr){var y=Y0*u,s=function(v){return v*f*u};
+c.font=s(11)+'px '+san;if(dr){c.fillStyle=rust;sp(T.kick.toUpperCase(),X*u,y+s(11),s(3))}y+=s(11)+s(14);
+if(pg===2){c.font='italic '+s(15.5)+'px '+ser;wrap(T.lead,CW*u).forEach(function(t){y+=s(21);if(dr){c.fillStyle=ink;c.fillText(t,X*u,y)}});
+y+=s(18);if(dr){c.fillStyle=rust;c.fillRect(X*u,y,s(46),Math.max(1,1.4*u))}y+=s(8);
+c.font=s(27)+'px '+ser;y+=s(30);if(dr){c.fillStyle=ink;c.fillText(T.h1,X*u,y)}y+=s(4);
+T.items.forEach(function(it){y+=s(18);c.font='600 '+s(10)+'px '+san;y+=s(10);if(dr){c.fillStyle=rust;sp(it.w.toUpperCase(),X*u,y,s(2.4))}
+c.font=s(18)+'px '+ser;y+=s(22);if(dr){c.fillStyle=ink;c.fillText(it.t,X*u,y)}
+c.font=s(12.2)+'px '+san;wrap(it.b,CW*u).forEach(function(t){y+=s(17.5);if(dr){c.fillStyle=ink;c.fillText(t,X*u,y)}});
+c.font='italic '+s(12.2)+'px '+ser;y+=s(18);if(dr){c.fillStyle=mut;c.fillText(T.hrs,X*u,y)}})}
+else{c.font=s(30)+'px '+ser;y+=s(34);if(dr){c.fillStyle=ink;c.fillText(T.h2,X*u,y)}y+=s(16);if(dr){c.fillStyle=rust;c.fillRect(X*u,y,s(46),Math.max(1,1.4*u))}y+=s(6);
+c.font=s(13)+'px '+san;T.bul.forEach(function(b){var ls=wrap(b,(CW-22)*u);y+=s(12);ls.forEach(function(t,k){y+=s(19);if(dr){if(!k){c.fillStyle=rust;c.beginPath();c.arc((X+5)*u,y-s(4.6),s(2.6),0,7);c.fill()}c.fillStyle=ink;c.fillText(t,(X+22)*u,y)}})});
+y+=s(26);c.font='italic '+s(16)+'px '+ser;var ql=wrap(T.q,(CW-48)*u),qh=ql.length*s(23)+s(30);if(dr){c.fillStyle='#eee2cf';gcRR(c,X*u,y,CW*u,qh,10*u);c.fill();c.fillStyle=ink;ql.forEach(function(t,k){c.fillText(t,(X+24)*u,y+s(15)+s(23)*(k+1)-s(5))})}y+=qh}
+return y}
+var f=1;while(f>.6&&run(f,false)>YM*u)f-=.02;
+c.save();c.fillStyle='#f6efe4';c.fillRect(0,0,W,H);
+var M=24;c.strokeStyle='rgba(168,83,46,.35)';c.lineWidth=1.2*u;gcRR(c,M*u,M*u,W-2*M*u,H-2*M*u,14*u);c.stroke();
+if(p){var bx=M+14,by=M+14,bw=PX-bx,bh=HU-2*by;c.save();gcRR(c,bx*u,by*u,bw*u,bh*u,10*u);c.clip();var sc=Math.max(bw*u/p.width,bh*u/p.height),pw=p.width*sc,ph=p.height*sc;c.drawImage(p,bx*u+(bw*u-pw)/2,by*u+(bh*u-ph)/2,pw,ph);
+var gr=c.createLinearGradient(0,(by+bh*.55)*u,0,(by+bh)*u);gr.addColorStop(0,'rgba(48,22,10,0)');gr.addColorStop(1,'rgba(48,22,10,.72)');c.fillStyle=gr;c.fillRect(bx*u,by*u,bw*u,bh*u);
+if(im[1]){var lw=160*u,lh=lw*im[1].height/im[1].width;c.drawImage(im[1],(bx+(bw-160)/2)*u,(by+bh-34)*u-lh,lw,lh)}c.restore()}
+c.textBaseline='alphabetic';run(f,true);
+var vd=gcVd(d,l);c.font=9.5*u+'px '+san;c.fillStyle=mut;if(pg===3&&vd){c.font='600 '+10.5*u+'px '+san;c.fillStyle=rust;sp((T.val+' '+vd).toUpperCase(),X*u,(HU-78)*u,2.4*u);c.font=9.5*u+'px '+san;c.fillStyle=mut}sp(('Andante  ·  '+(CFG&&CFG.mail?CFG.mail:'andante.horseriding@gmail.com')+'  ·  andantehorseriding.com').toUpperCase(),X*u,(HU-46)*u,2.2*u);
+c.restore();return cv})}
 function gcPdf(cvs){var W=595.28,H=419.53,parts=[],off=[],len=0,n=cvs.length,add=function(x){if(typeof x==='string'){var a=new Uint8Array(x.length);for(var j=0;j<x.length;j++)a[j]=x.charCodeAt(j)&255;x=a}parts.push(x);len+=x.length},obj=function(id,body){off[id]=len;add(id+' 0 obj\n'+body+'\nendobj\n')};
 add('%PDF-1.4\n%âãÏÓ\n');var kids=[];for(var k=0;k<n;k++)kids.push((3+k*3)+' 0 R');
 obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>');
@@ -1082,7 +1118,7 @@ o.innerHTML='<div class="dwrap gw"><button class="dc" aria-label="Chiudi">&#1000
 '<label class="w"><span>Dedica</span><textarea data-k="m" maxlength="280"></textarea></label><label class="w"><span>Esperienza</span><select data-k="e"></select></label>'+
 '<label><span>Persone</span><input data-k="p" type="number" min="1" max="12"></label><label><span>Lingua della card</span><select data-k="l"><option value="it">Italiano</option><option value="en">English</option></select></label>'+
 '<label><span>Valida fino al</span><input data-k="v" type="date"></label><label class="w"><span>Data dell’esperienza (vuota = data aperta)</span><input data-k="dt" type="date"></label><input data-k="d2" type="hidden"></form>'+
-'<div class="gpvw"><p class="gpvl">Anteprima PDF (A5, 2 pagine)</p><canvas class="gcv" width="2480" height="1748"></canvas><canvas class="gcv gcv2" width="2480" height="1748" style="margin-top:14px"></canvas><div class="fb"><button type="button" class="btn" data-dl>Scarica PDF</button></div><p class="gcn">Formato A5 orizzontale: pagina 1 la card, pagina 2 dettagli e programma dell’esperienza (senza prezzi).</p></div></div></div></div></div>';
+'<div class="gpvw"><p class="gpvl">Anteprima PDF (A5)</p><canvas class="gcv" width="2480" height="1748"></canvas><canvas class="gcv gcv2" width="2480" height="1748" style="margin-top:14px"></canvas><canvas class="gcv gcv3" width="2480" height="1748" style="margin-top:14px"></canvas><div class="fb"><button type="button" class="btn" data-dl>Scarica PDF</button></div><p class="gcn">Formato A5 orizzontale: pagina 1 la card, pagina 2 dettagli e programma dell’esperienza (senza prezzi). Con «A scelta di chi la riceve» le pagine sono 3: esperienze giornaliere e modalità di utilizzo.</p></div></div></div></div></div>';
 document.body.appendChild(o);o.querySelector('.dc').onclick=gcClose;
 var sel=o.querySelector('[data-k=e]');sel.innerHTML='<option value="">A scelta di chi la riceve</option>'+Object.keys(EXP).map(function(k){return '<option value="'+k+'">'+(EXP[k].it.fl||EXP[k].it.n)+'</option>'}).join('');
 var tm,re=function(){clearTimeout(tm);tm=setTimeout(function(){gcRender(o)},120)};o.querySelector('form').addEventListener('input',re);o.querySelector('form').addEventListener('change',re);
@@ -1090,7 +1126,7 @@ o.querySelector('[data-dl]').onclick=function(){var b=this,dd=gcRead();b.disable
 d=d||{};var dv={to:d.to||'',fr:d.fr||'',m:d.m||'',e:d.e&&EXP[d.e]?d.e:'',p:+d.p||1,l:d.l==='en'?'en':'it',c:d.c||gcCode(),v:d.v||gcUntil(),dt:d.dt||'',d2:d.d2||''};
 [].forEach.call(o.querySelectorAll('[data-k]'),function(el){el.value=dv[el.getAttribute('data-k')]});
 var mm=document.getElementById('mm');if(mm)mm.classList.remove('open');o.classList.add('open');o.querySelector('.dsc').scrollTop=0;document.body.style.overflow='hidden';gcRender(o)}
-function gcRender(o){var d=gcRead(),c2=o.querySelector('.gcv2');return Promise.all([gcDraw(o.querySelector('.gcv'),d),gcDraw2(c2,d)]).then(function(r){c2.style.display=r[1]?'':'none';return r.filter(Boolean)})}
+function gcRender(o){var d=gcRead(),c2=o.querySelector('.gcv2'),c3=o.querySelector('.gcv3'),any=!d.e||!EXP[d.e];return Promise.all([gcDraw(o.querySelector('.gcv'),d),gcDraw2(c2,d),any?gcAny(c3,d,3):Promise.resolve(null)]).then(function(r){c2.style.display=r[1]?'':'none';c3.style.display=r[2]?'':'none';return r.filter(Boolean)})}
 function gcRead(){var r={};[].forEach.call(document.querySelectorAll('#gcov [data-k]'),function(el){r[el.getAttribute('data-k')]=el.value.trim()});r.p=+r.p||1;return r}
 function gcClose(){closeSp('gcov');if(/^#gc=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function copyMsg(btn){var t=btn.parentNode.querySelector('textarea'),done=function(){btn.textContent=FT[LANG].cpd;setTimeout(function(){btn.textContent=FT[LANG].cp},2000)};
