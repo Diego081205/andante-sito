@@ -51,7 +51,7 @@
     '.addcard{min-height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:2px dashed var(--gold,#c9a36a);border-radius:18px;color:var(--gold,#c9a36a);cursor:pointer;font:600 14px/1.3 inherit;text-align:center;padding:20px;background:transparent}' +
     '.addcard b{font-size:34px;font-weight:300}' +
     '.edctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.edctl .ebtn{background:var(--bg2,#2a211b);border:1px solid var(--line,#5a4a3e);color:var(--cream,#f3e9dc)}' +
-    '.edhint{font-size:12px;opacity:.7;margin:6px 0 0}' +
+    '.edhint{font-size:12px;opacity:.7;margin:6px 0 0}.edvid{flex-direction:column;align-items:flex-start}.evrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.evn{font-size:13px;min-width:170px}.ebtn[disabled]{opacity:.35;cursor:default}' +
     '.gi .cov{position:absolute;top:8px;left:8px}.gi{position:relative}' +
     '.etoast{position:fixed;left:50%;top:18px;transform:translate(-50%,-30px);opacity:0;z-index:600;background:#1d1611;color:#fff8ee;border:1px solid #5a4a3e;padding:12px 18px;border-radius:12px;font-size:14px;transition:.25s;max-width:90vw;text-align:center;pointer-events:none}.etoast.on{opacity:1;transform:translate(-50%,0)}' +
     '.emod{position:fixed;inset:0;z-index:550;background:rgba(10,7,5,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 14px}' +
@@ -143,6 +143,66 @@
     }); });
   };
 
+  // ---------------------------------------------------------------- video
+  var VMAX = 40;  // MB
+  function pickVideo() {
+    return new Promise(function (res) {
+      var f = el('input'); f.type = 'file'; f.accept = 'video/mp4,video/quicktime,video/webm,video/*';
+      f.onchange = function () { res(f.files[0] || null); }; f.click();
+    });
+  }
+  function b64(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1]); }; r.onerror = function () { rej(new Error('file non leggibile')); }; r.readAsDataURL(blob); }); }
+  function poster(url) {
+    // fotogramma di anteprima preso dal video (se il browser riesce a leggerlo)
+    return new Promise(function (res) {
+      var v = el('video'), done = false; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+      var end = function (b) { if (done) return; done = true; v.removeAttribute('src'); v.load(); res(b); };
+      setTimeout(function () { end(null); }, 8000);
+      v.onloadeddata = function () { try { v.currentTime = Math.min(0.6, (v.duration || 1) / 3); } catch (e) { end(null); } };
+      v.onseeked = function () {
+        try {
+          var k = Math.min(1, 1200 / Math.max(v.videoWidth, v.videoHeight)), c = el('canvas');
+          c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+          if (!c.width) return end(null);
+          c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+          c.toBlob(function (b) { end(b ? { blob: b, wide: v.videoWidth > v.videoHeight } : null); }, 'image/jpeg', 0.82);
+        } catch (e) { end(null); }
+      };
+      v.onerror = function () { end(null); };
+    });
+  }
+  function uploadVideo(file) {
+    var mb = file.size / 1048576;
+    if (mb > VMAX) {
+      alert('Questo video pesa ' + Math.round(mb) + ' MB: il massimo è ' + VMAX + ' MB.\n\nTrucco: mandalo a te stessa su WhatsApp, salvalo dalla chat (diventa molto più leggero) e caricalo di nuovo. Meglio ancora se dura meno di 30 secondi.');
+      return Promise.reject(new Error('troppo pesante'));
+    }
+    toast('Carico il video… (può volerci un minuto, non chiudere la pagina)', 0);
+    var url = URL.createObjectURL(file), base = (slug(file.name.replace(/\.[^.]+$/, '')) || 'video') + '-' + Date.now().toString(36);
+    var ext = (/\.(mp4|mov|webm|m4v)$/i.exec(file.name) || [, 'mp4'])[1].toLowerCase();
+    var out = { src: url };
+    return b64(file).then(function (c) { return api('POST', '/git/blobs', { content: c, encoding: 'base64' }); }).then(function (j) {
+      BLOBS[url] = { path: 'media/uploads/' + base + '.' + ext, sha: j.sha };
+      return poster(url);
+    }).then(function (p) {
+      if (!p) return;
+      if (p.wide) out.w = 1;
+      var pu = URL.createObjectURL(p.blob);
+      return b64(p.blob).then(function (c) { return api('POST', '/git/blobs', { content: c, encoding: 'base64' }); }).then(function (j) {
+        BLOBS[pu] = { path: 'media/uploads/' + base + '.jpg', sha: j.sha }; out.poster = pu;
+      }, function () {});
+    }).then(function () {
+      toast('Video caricato. Ricordati di premere “Pubblica”.');
+      if (ext === 'mov') toast('Video caricato. Nota: i video .mov dell’iPhone su alcuni computer Windows potrebbero non partire. Ricordati di premere “Pubblica”.', 8000);
+      return out;
+    }, function (e) {
+      toast(''); URL.revokeObjectURL(url);
+      if (e.message !== 'troppo pesante') alert('Video non caricato: ' + e.message + '\n\nSe è un video lungo o pesante, prova ad accorciarlo o a mandarlo prima su WhatsApp per renderlo più leggero.');
+      throw e;
+    });
+  }
+  function setVids(id, fn) { var a = (EXP[id].it.vs || []).slice(); fn(a); ['it', 'en'].forEach(function (l) { EXP[id][l].vs = a.slice(); }); dirty(); render(); }
+
   // ---------------------------------------------------------------- card
   var CARD_SYNC = { g: 't', t: 'n', p: 'l', s: 's' };
   function syncFromCard(k, v) {
@@ -231,6 +291,29 @@
     pk.onclick = function () { var v = prompt('Punti chiave mostrati sulla card, separati da virgola (es. 1 giorno, Tutti i livelli, Pranzo incluso). Lingua: ' + (LANG === 'it' ? 'italiano' : 'inglese'), (d.f || []).join(', ')); if (v === null) return; d.f = v.split(',').map(function (s) { return s.trim(); }).filter(Boolean); dirty(); applyFlt(); };
     ci.appendChild(ar); ci.appendChild(pk); ci.appendChild(el('p', 'edhint', 'Per togliere una riga, cancella sia la voce sia il valore.'));
     var dI = $('#dI'); if (dI) dI.parentNode.insertBefore(ci, dI.nextSibling);
+    // video
+    var dV = $('#dV');
+    if (dV) {
+      var cv = el('div', 'edctl edvid'), vs = EXP[id].it.vs || [];
+      vs.forEach(function (v, i) {
+        var r = el('div', 'evrow');
+        r.appendChild(el('span', 'evn', 'Video ' + (i + 1) + (v.w ? ' · orizzontale' : ' · verticale')));
+        var up = el('button', 'ebtn', '◀'); up.type = 'button'; up.title = 'Sposta prima'; up.disabled = !i;
+        up.onclick = function () { setVids(id, function (a) { var o = a.splice(i, 1)[0]; a.splice(i - 1, 0, o); }); };
+        var dn = el('button', 'ebtn', '▶'); dn.type = 'button'; dn.title = 'Sposta dopo'; dn.disabled = i === vs.length - 1;
+        dn.onclick = function () { setVids(id, function (a) { var o = a.splice(i, 1)[0]; a.splice(i + 1, 0, o); }); };
+        var wd = el('button', 'ebtn', v.w ? 'Mostra stretto' : 'Mostra largo'); wd.type = 'button';
+        wd.onclick = function () { setVids(id, function (a) { var o = Object.assign({}, a[i]); if (o.w) delete o.w; else o.w = 1; a[i] = o; }); };
+        var rm = el('button', 'ebtn', '✕ Togli'); rm.type = 'button';
+        rm.onclick = function () { if (confirm('Togliere il video ' + (i + 1) + ' da questa esperienza?')) setVids(id, function (a) { a.splice(i, 1); }); };
+        r.appendChild(up); r.appendChild(dn); r.appendChild(wd); r.appendChild(rm); cv.appendChild(r);
+      });
+      var av = el('button', 'ebtn', '＋ Aggiungi video'); av.type = 'button';
+      av.onclick = function () { pickVideo().then(function (f) { if (!f) return; return uploadVideo(f).then(function (o) { setVids(id, function (a) { a.push(o); }); }); }).catch(function () {}); };
+      cv.appendChild(av);
+      cv.appendChild(el('p', 'edhint', 'Video brevi (meglio sotto i 30 secondi, massimo ' + VMAX + ' MB). Il video vale per italiano e inglese.'));
+      dV.parentNode.insertBefore(cv, dV.nextSibling);
+    }
     // foto grande in cima
     var dH = $('#dH');
     if (dH && !$('.edctl', dH.parentNode)) {
@@ -398,6 +481,12 @@
         if (g.pos || prev.posizione) r.posizione = g.pos || prev.posizione; return r;
       });
       if (it.hp && pathOf(it.hp) !== o.foto_copertina) o.foto_copertina = pathOf(it.hp);
+      var oldV = o.video || [];
+      o.video = (it.vs || []).map(function (v) {
+        var prev = oldV.filter(function (x) { return x.video === pathOf(v.src); })[0] || {};
+        var r = Object.assign({}, prev, { video: pathOf(v.src) }); if (v.poster) r.anteprima = pathOf(v.poster); else delete r.anteprima;
+        if (v.w) r.largo = true; else if ('largo' in prev) r.largo = false; return r;
+      });
       var pr = priceRow(id, 'it'), pv = pr ? deesc(pr[1]).replace(/\s*(a persona|per person).*$/i, '').trim() : '';
       o.prezzo = isPH(pv) ? '' : pv;
       o.presto = isSoon(id);
