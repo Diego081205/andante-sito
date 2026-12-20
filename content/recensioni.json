@@ -3,15 +3,15 @@
     {
       "testo_it": "Esperienza semplicemente indimenticabile! Il trekking a cavallo è stato meraviglioso: cavalli perfetti, anche per chi non ha molta esperienza. A rendere tutto ancora più speciale la cena elegante all’aperto: atmosfera curata, cibo ottimo e servizio impeccabile. Un mix perfetto tra avventura e raffinatezza. Consigliatissimo a chi vuole vivere qualcosa di unico e autentico. Tornerò sicuramente!",
       "testo_en": "Simply unforgettable! The horseback trek was wonderful: perfect horses, even for those without much experience. What made it even more special was the elegant outdoor dinner: a carefully set atmosphere, excellent food and impeccable service. A perfect mix of adventure and refinement. Highly recommended to anyone who wants to live something unique and authentic. I’ll definitely be back!",
-      "autore_it": "Giano",
-      "autore_en": "Giano",
+      "autore_it": "Andrea",
+      "autore_en": "Andrea",
       "stelle": 5
     },
     {
       "testo_it": "Giornata perfetta dall’inizio alla fine: cavalli affidabili e ben addestrati, percorso nella natura rigenerante e silenzioso. Il pranzo, semplice ma elegante, ha aggiunto quel tocco in più. Un’esperienza autentica, lontana dal caos. Consigliato.",
       "testo_en": "A perfect day from start to finish: reliable, well-trained horses and a restorative, quiet route through nature. The lunch, simple yet elegant, added that extra touch. An authentic experience, far from the chaos. Recommended.",
-      "autore_it": "Doriano",
-      "autore_en": "Doriano",
+      "autore_it": "Alessia",
+      "autore_en": "Alessia",
       "stelle": 5
     },
     {
@@ -19,6 +19,55 @@
       "testo_en": "Guia and Zoe were two fantastic guides! A small luxury in nature: a pleasant ride on impeccable horses, landscapes worth the trip and a lunch cared for down to the last detail. Everything flows simply but with great quality. An experience that stays with you.",
       "autore_it": "Lorenzo",
       "autore_en": "Lorenzo",
+      "stelle": 5
+    },
+    {
+      "testo_it": "Non salivo su un cavallo da 20 anni e mi sono trovata benissimo!! Guia e Zoe sono state delle splendide guide mi hanno messa a mio agio e mi sono divertita molto. Lo consiglio a chiunque!",
+      "testo_en": "I hadn't been on a horse in 20 years and I had a wonderful time!! Guia and Zoe were fantastic guides: they made me feel at ease and I really enjoyed myself. I'd recommend it to anyone!",
+      "autore_it": "Martina",
+      "autore_en": "",
+      "stelle": 5
+    },
+    {
+      "testo_it": "Ho fatto una giornata di trekking a cavallo con le ragazze di Andante. Paesaggi stupendi e pranzo in spiaggia organizzato da loro, conoscendo persone nuove! È stata un'esperienza meravigliosa, la consiglio a tutti!",
+      "testo_en": "I went on a full-day horseback trek with the girls from Andante. Stunning scenery and a beach lunch they organized, where I got to meet new people! It was a wonderful experience, I'd recommend it to everyone!",
+      "autore_it": "Andrea R.",
+      "autore_en": "",
+      "stelle": 5
+    },
+    {
+      "testo_it": "Meravigliosa fuga dall’alienazione della città. Cavalli ben domati. Splendido argentario.",
+      "testo_en": "A wonderful escape from the alienation of city life. Well-trained horses. The Argentario is stunning.",
+      "autore_it": "Jordi",
+      "autore_en": "",
+      "stelle": 5
+    },
+    {
+      "testo_it": "Esperienza fantastica, ho provato tanti trekking nella mia vita ma questo è unico. Guia e Zoe sono bravissime, professionali, e hanno cura in tutto ciò in cui consiste il trekking.\nI cavalli ti fanno sentire al sicuro e sono adatti a tutti i livelli. E i paesaggi in cui si svolge questa esperienza sono bellissimi.\nConsiglio vivamente di provare almeno una volta!\nGrazie della bellissima esperienza",
+      "testo_en": "A fantastic experience! I've done many treks in my life, but this one is truly unique. Guia and Zoe are excellent and professional, and they take care of every aspect of the trek.\nThe horses make you feel safe and are suitable for all levels. And the landscapes you ride through are beautiful.\nI highly recommend trying it at least once!\nThank you for a wonderful experience.",
+      "autore_it": "Sofia",
+      "autore_en": "",
+      "stelle": 5
+    },
+    {
+      "testo_it": "Bellissima esperienza !!! Non vedo l’ora di rifarla, ottima organizzazione",
+      "testo_en": "Amazing experience!!! I can't wait to do it again. Great organization!",
+      "autore_it": "Maria Eugenia",
+      "autore_en": "",
+      "stelle": 5
+    },
+    {
+      "testo_it": "Un giorno nelle steppe della Calabria un vecchio cavalliero di Mongolia mi disse: \"Io ne ho galoppate cose che voi umani non potete immaginare: destrieri alati sui confini d'Aspromonte, ciuchi peloritani sulle balze dell'Etna, e ho visto angeli viaggiare a volo di cavallo sulle rive del Monte Argentario\"\nIncuriosito dalle sue parole feci fagotto e mi misi per la via. Se l'esperienza della mia ricerca non m'inganna, penso di poter sostenere con certezza che il terzo fatto menzionato dal vecchio mongolo doveva essere una Experience di Andante. Non mi restò che contattare Guia e Zoe e partecipare ad uno dei meravigliosi Tour di Andante. Se un giorno mi ricapiterà di incontrare il vecchio, quel giorno potrò dirgli: \"Saggio vecchio cavalliero, avevi ragione!\"",
+      "testo_en": "One day, in the steppes of Calabria, an old Mongolian horseman said to me: \"I've galloped through things you humans couldn't imagine: winged steeds on the borders of Aspromonte, Peloritani donkeys on the slopes of Etna, and I've seen angels riding on horseback along the shores of Monte Argentario.\"\nIntrigued by his words, I packed my bags and set off. If my research doesn't deceive me, I can say with certainty that the third thing the old Mongolian mentioned must have been an Andante Experience. All that was left was to contact Guia and Zoe and join one of Andante's wonderful Tours. If one day I happen to meet the old man again, I'll be able to tell him: \"Wise old horseman, you were right!\"",
+      "autore_it": "Andrea M.",
+      "autore_en": "",
+      "stelle": 5
+    },
+    {
+      "testo_it": "esperienza unica!! galoppare sulla spiaggia è una cosa che devi fare almeno una volta nella vita. Guia e Zoe sono delle bravissime guide molto attente e i cavalli sono molto buoni. 100% recommended",
+      "testo_en": "A unique experience!! Galloping on the beach is something you have to do at least once in your life. Guia and Zoe are excellent, very attentive guides, and the horses are really gentle. 100% recommended!",
+      "autore_it": "Martina M.",
+      "autore_en": "",
       "stelle": 5
     }
   ]
