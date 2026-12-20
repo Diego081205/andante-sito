@@ -32,37 +32,37 @@
     },
     {
       "domanda_it": "Devo portare casco o stivali?",
-      "risposta_it": "[Forniamo il casco a tutti i partecipanti. / Stivali e ghette possono essere prestati su richiesta.] Indicaci il tuo numero di scarpe al momento della prenotazione.",
+      "risposta_it": "Forniamo il casco a tutti i partecipanti. / Stivali e ghette possono essere prestati su richiesta. ",
       "domanda_en": "Do I need to bring a helmet or boots?",
       "risposta_en": "[We provide helmets for all riders. / Boots and chaps can be borrowed on request.] Please let us know your shoe size when booking."
     },
     {
       "domanda_it": "Ci sono limiti di peso o di età?",
-      "risposta_it": "[Aggiungete i vostri limiti, ad esempio peso massimo ed età minima.] Servono per la sicurezza e il benessere di cavalieri e cavalli. Se hai dubbi contattaci e troveremo insieme la soluzione migliore.",
+      "risposta_it": "Il peso massimo è di 95 kg. Per l'età non c'è un limite fisso, perché dipende molto dalla persona: contano l'esperienza, la sicurezza in sella e, per i più piccoli, la capacità di seguire le indicazioni della guida.\nQuesti criteri servono per la sicurezza e il benessere di cavalieri e cavalli. Se hai dubbi contattaci: troveremo insieme la soluzione migliore!",
       "domanda_en": "Is there a weight or age limit?",
       "risposta_en": "[Add your limits, e.g. maximum weight and minimum age.] This is for the safety and comfort of both riders and horses. Contact us if you’re unsure and we’ll find the best solution."
     },
     {
       "domanda_it": "Quanto durano i trekking e quante persone ci sono per gruppo?",
-      "risposta_it": "[Durate da X ore a Y giorni; massimo N cavalieri per gruppo.]",
+      "risposta_it": "La durata del trekking e il numero delle persone variano a seconda dell'esperienza selezionata. Se hai dubbi contattaci.",
       "domanda_en": "How long are the treks, and how many people per group?",
       "risposta_en": "[Durations from X hours to Y days; maximum N riders per group.]"
     },
     {
       "domanda_it": "Cosa succede in caso di maltempo?",
-      "risposta_it": "La sicurezza prima di tutto. Se le condizioni non sono sicure, sposteremo il trekking o ti offriremo un rimborso [secondo le vostre condizioni]. Una pioggia leggera di solito non ci ferma, quindi porta una giacca impermeabile.",
+      "risposta_it": "La sicurezza prima di tutto. Se le condizioni non sono sicure, sposteremo il trekking e manteniamo l'acconto valido per ricollocarsi in un'altra data entro 12 mesi. L'acconto non è rimborsabile. Una pioggia leggera di solito non ci ferma, quindi porta una giacca impermeabile.",
       "domanda_en": "What happens if the weather is bad?",
       "risposta_en": "Safety comes first. If conditions are unsafe, we’ll reschedule your trek or offer a refund [according to your policy]. Light rain doesn’t normally stop us, so bring a waterproof jacket."
     },
     {
       "domanda_it": "Come si prenota, e posso cancellare?",
-      "risposta_it": "[Modalità di prenotazione, acconto, condizioni di cancellazione.]",
+      "risposta_it": "Come si prenota?Contattaci per verificare la disponibilità. Per confermare la prenotazione ti chiederemo un acconto tramite bonifico bancario.Posso cancellare la prenotazione?Per le escursioni giornaliere l'acconto non è rimborsabile. La prenotazione però non è nominativa, quindi se non puoi più partecipare puoi cedere il tuo posto a un amico o a chi vuoi tu!\n\n\n\nPer i viaggi a cavallo di più giorni, ti invieremo le condizioni di cancellazione al momento della prenotazione.",
       "domanda_en": "How do I book, and can I cancel?",
       "risposta_en": "[Booking process, deposit, cancellation terms.]"
     },
     {
       "domanda_it": "Posso fare foto durante l’uscita?",
-      "risposta_it": "Sì, ma ti consigliamo di tenere il telefono in una tasca con la zip o fissato ai vestiti. [Se vuoi, possiamo anche scattare noi le foto per te.]",
+      "risposta_it": "Sì, ma ti consigliamo di tenere il telefono in una tasca con la zip o fissato ai vestiti. Se vuoi, possiamo anche scattare noi le foto per te.",
       "domanda_en": "Can I take photos during the ride?",
       "risposta_en": "Yes, but we recommend keeping your phone in a zipped pocket or secured to your clothing. [We can also take photos for you, if you’d like.]"
     },
@@ -71,6 +71,12 @@
       "risposta_it": "Sì: guarda la sezione Disegna la tua esperienza per proposte di matrimonio, compleanni, eventi aziendali e addii al celibato o al nubilato. Sono disponibili anche le gift card.",
       "domanda_en": "Can I book a private or customised trek?",
       "risposta_en": "Yes: see our Design Your Own Experience section for proposals, birthdays, corporate events and hen or stag parties. Gift cards are available too."
+    },
+    {
+      "domanda_it": "I bambini possono partecipare?",
+      "risposta_it": "Certo! Sotto i 14 anni i bambini devono essere accompagnati da un genitore o tutore, presente per tutta la durata dell'esperienza.\n\nDai 14 anni in su i ragazzi possono partecipare anche da soli, ma un genitore o tutore deve essere presente alla partenza e al rientro.\n\nPer i bambini sotto i 10 anni consigliamo le esperienze più brevi, ma dipende molto dall'esperienza e dalle abitudini del bambino. Contattaci e scegliamo insieme l'uscita più adatta!",
+      "domanda_en": "",
+      "risposta_en": ""
     }
   ]
 }
