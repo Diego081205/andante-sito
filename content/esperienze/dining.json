@@ -4,7 +4,7 @@
   "gruppo": "giornate",
   "visibile": true,
   "presto": false,
-  "prezzo": "",
+  "prezzo": "€ 75",
   "luoghi": [
     "it"
   ],
@@ -83,7 +83,7 @@
       },
       {
         "voce": "Prezzo",
-        "valore": "€ — a persona"
+        "valore": "€ 75 a persona"
       }
     ],
     "punti": [
@@ -123,7 +123,7 @@
       },
       {
         "voce": "Price",
-        "valore": "€ — per person"
+        "valore": "€ 75 per person"
       }
     ],
     "punti": [

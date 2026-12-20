@@ -4,7 +4,7 @@
   "gruppo": "giornate",
   "visibile": true,
   "presto": false,
-  "prezzo": "€270",
+  "prezzo": "€290",
   "luoghi": [
     "it"
   ],
@@ -64,7 +64,7 @@
       },
       {
         "voce": "Prezzo",
-        "valore": "€270 a persona"
+        "valore": "€290 a persona"
       },
       {
         "voce": "Acconto",
@@ -113,7 +113,7 @@
       },
       {
         "voce": "Price",
-        "valore": "€270 per person"
+        "valore": "€290 per person"
       },
       {
         "voce": "Deposit",

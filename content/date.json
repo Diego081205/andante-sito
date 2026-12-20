@@ -1,3 +1,124 @@
 {
-  "partenze": []
+  "partenze": [
+    {
+      "esperienza": "mare",
+      "dal": "2027-01-05",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-01-06",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-02-20",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-02-21",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-02-27",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-02-28",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-03-13",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-03-14",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-04-10",
+      "al": "",
+      "luogo": ""
+    },
+    {
+      "esperienza": "mare",
+      "dal": "2027-04-11",
+      "al": "",
+      "luogo": ""
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-01-05",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-01-06",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-02-20",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-02-21",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-02-27",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-02-28",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-03-13",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-03-14",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-04-10",
+      "al": "",
+      "luogo": "it"
+    },
+    {
+      "esperienza": "dining",
+      "dal": "2027-04-11",
+      "al": "",
+      "luogo": "it"
+    }
+  ]
 }
